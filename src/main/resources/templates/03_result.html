@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>報告内容の編集 - 業務日報ジェネレーター</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-edit">
+
+<header>
+    <h1>報告内容の編集</h1>
+</header>
+
+<main>
+    <section class="edit-section">
+        <h2 th:text="'日付: ' + ${report.date}">日付: 2025-10-08</h2>
+
+        <form th:action="@{'/update/' + ${report.id}}" method="post">
+            <div class="form-group">
+                <label for="taskCount">タスク件数</label>
+                <input type="number" id="taskCount" name="taskCount" th:value="${report.taskCount}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="meetingCount">会議件数</label>
+                <input type="number" id="meetingCount" name="meetingCount" th:value="${report.meetingCount}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="resultCount">成果件数</label>
+                <input type="number" id="resultCount" name="resultCount" th:value="${report.resultCount}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="memo">メモ</label>
+                <textarea id="memo" name="memo" rows="3" th:text="${report.memo}"></textarea>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-save">保存</button>
+                <a th:href="@{/database}" class="btn-cancel">キャンセル</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 日報ジェネレーター</p>
+</footer>
+
+</body>
+</html>

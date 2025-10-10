@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>04</title>
+    <link rel="stylesheet" th:href="../static/css/style.css">
+</head>
+<body class="page-database">
+<main>
+    <section class="database-section">
+        <h2>過去の報告履歴</h2>
+
+        <table class="history-table">
+            <thead>
+            <tr>
+                <th>日付</th>
+                <th>タスク件数</th>
+                <th>会議件数</th>
+                <th>成果件数</th>
+                <th>メモ</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Thymeleafの繰り返し構文で履歴データを出力 -->
+            <tr th:each="report : ${reportList}">
+                <td th:text="${report.date}">2025-10-08</td>
+                <td th:text="${report.taskCount}">3</td>
+                <td th:text="${report.meetingCount}">1</td>
+                <td th:text="${report.resultCount}">2</td>
+                <td th:text="${report.memo}">-</td>
+                <td>
+                    <a th:href="@{'/edit/' + ${report.id}}" class="btn-edit">編集</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <!-- 完了ボタン -->
+    <div class="footer-buttons">
+        <a href="/" class="btn-finish">完了</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy</p>
+</footer>
+
+</body>
+</html>
