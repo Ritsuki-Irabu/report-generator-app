@@ -1,0 +1,493 @@
+/* ===================================================
+   １ページ目：トップページ (page-index)
+===================================================
+*//* 全体設定 */
+body.page-index {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F8F8;
+    color: #030303;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* ヘッダー */
+body.page-index header {
+    color: #484848;
+    padding: 50px;
+}
+
+/* 新規報告ボタン */
+body.page-index .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    background-color: #8B5353;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+body.page-index .btn:hover {
+    background-color: #AD8383;
+}
+
+/* 履歴一覧セクション */
+body.page-index .database-section {
+    margin: 30px auto;
+    width: 80%;
+}
+
+/* テーブル全体 */
+.history-table {
+    width: 100%;
+    border-collapse: separate; /* ← 角丸に必須 */
+    border-spacing: 0;
+    border-radius: 12px; /* ← 角を丸くする */
+    overflow: hidden; /* ← はみ出しを防ぐ */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* テーブルヘッダー＆セル */
+.history-table th,
+.history-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* テーブルヘッダー部分 */
+.history-table th {
+    background-color: #5B4545;
+    color: white;
+    font-weight: bold;
+}
+
+/* 最後の行の下線を削除 */
+.history-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 表の内側の細い枠線を消す（角丸と競合しないように） */
+body.page-index th,
+body.page-index td {
+    border: none;
+}
+
+/* フッター */
+body.page-index footer {
+    margin-top: 40px;
+    padding: 10px;
+    font-size: 12px;
+    color: #2C0000;
+}
+
+/* 見出し */
+body.page-index h2 {
+    color: #A17B7B;
+    font-size: 20px;
+}
+
+
+/* ===================================================
+   2ページ目：入力フォーム (page-input)
+=================================================== */
+body.page-input {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F8F8;
+    color: #030303;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 入力フォーム全体（カード風） */
+.input-form {
+    background-color: #fff;
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    text-align: left;
+    border-top: 6px solid #8B5353; /* アクセントライン */
+}
+
+/* 各ラベル＋入力欄 */
+.input-form label {
+    display: block;
+    font-weight: bold;
+    color: #5B4545;
+    margin-top: 1rem;
+    font-size: 15px;
+}
+
+/* 入力フィールド共通 */
+.input-form input[type="date"],
+.input-form input[type="number"],
+.input-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+/* フォーカス時 */
+.input-form input:focus {
+    border-color: #8B5353;
+    outline: none;
+}
+
+/* 日報生成ボタン */
+.input-form button {
+    border-radius: 6px;
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+
+    font-weight: bold;
+    padding: 13px 24px;
+    width: 50%;
+    background-color: #8B5353;
+    margin: 0 auto;
+    display: block;
+    border:  #8B5353;
+}
+
+/* ================================
+   3ページ目：結果ページ（page-result）
+================================ */
+body.page-result {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F8F8;
+    color: #030303;
+    margin: 0;
+    padding: 0;
+}
+
+/* ヘッダー */
+body.page-result header {
+    text-align: center;
+    padding: 40px 0;
+    color: #484848;
+}
+
+/* カード */
+body.page-result .result-card {
+    background-color: #fff;
+    width: 80%;
+    max-width: 600px;
+    margin: 10px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+/* 見出し */
+body.page-result h2 {
+    color: #5B4545;
+    border-bottom: 2px solid #8B5353;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* 本文 */
+body.page-result .report-content {
+    background-color:　#EAD6D6;
+    border: 1px solid #DDD;
+    border-radius: 6px;
+    padding: 15px;
+    line-height: 1.6;
+    min-height: 120px;
+    margin-bottom: 25px;
+}
+
+/* ボタン配置 */
+body.page-result .result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* コピー＆保存ボタン共通 */
+body.page-result .btn-copy,
+body.page-result .btn-save {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* コピー（淡茶） */
+body.page-result .btn-copy {
+    background-color: #F0E9E9;
+    color: #5B4545;
+}
+body.page-result .btn-copy:hover {
+    background-color: #E3D5D5;
+}
+
+/* 保存（濃茶） */
+body.page-result .btn-save {
+    background-color: #8B5353;
+    color: #fff;
+}
+body.page-result .btn-save:hover {
+    background-color: #A76F6F;
+}
+
+/* フッター */
+body.page-result footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 10px;
+    font-size: 12px;
+    color: #2C0000;
+}
+
+/* ===================================================
+   ４ページ目：履歴ページ (page-database)
+=================================================== */
+
+/* 全体設定 */
+body.page-database {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F8F8;
+    color: #030303;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* セクション全体 */
+body.page-database .database-section {
+    margin: 50px auto;
+    width: 85%;
+    max-width: 1000px;
+}
+
+/* 見出し */
+body.page-database h2 {
+    color: #A17B7B;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+/* テーブル全体 */
+body.page-database .history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: #fff;
+}
+
+/* テーブルヘッダー */
+body.page-database .history-table th {
+    background-color: #5B4545;
+    color: #fff;
+    font-weight: bold;
+    padding: 12px;
+    text-align: center;
+}
+
+/* テーブルセル */
+body.page-database .history-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 最後の行の線を消す */
+body.page-database .history-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 編集ボタン */
+body.page-database .btn-edit {
+    background-color: #8B5353;
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+body.page-database .btn-edit:hover {
+    background-color: #AD8383;
+}
+
+/* 完了ボタン */
+body.page-database .footer-buttons {
+    margin-top: 40px;
+}
+
+body.page-database .btn-finish {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #8B5353;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+body.page-database .btn-finish:hover {
+    background-color: #AD8383;
+}
+
+/* フッター */
+body.page-database footer {
+    margin-top: 60px;
+    padding: 10px;
+    font-size: 12px;
+    color: #2C0000;
+}
+
+/* ===================================================
+   ５ページ目：報告内容の編集ページ (page-edit)
+=================================================== */
+
+/* 全体設定 */
+body.page-edit {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #F8F8F8;
+    color: #030303;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* ヘッダー */
+body.page-edit header {
+    color: #484848;
+    padding: 40px;
+}
+
+/* メインセクション */
+body.page-edit .edit-section {
+    background-color: #fff;
+    width: 80%;
+    max-width: 700px;
+    margin: 10px auto;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+/* 見出し */
+body.page-edit h2 {
+    color: #A17B7B;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+/* ラベルと入力フォーム */
+body.page-edit .form-group {
+    margin-bottom: 20px;
+}
+
+body.page-edit label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #5B4545;
+}
+
+body.page-edit input[type="number"],
+body.page-edit textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* フォーカス時 */
+body.page-edit input:focus,
+body.page-edit textarea:focus {
+    outline: none;
+    border-color: #8B5353;
+    box-shadow: 0 0 5px rgba(139, 83, 83, 0.4);
+}
+
+/* ボタンエリア */
+body.page-edit .form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+    flex-direction: row-reverse; /*　ボタンの位置を左右変更　*/
+}
+
+
+/* 保存ボタン */
+body.page-edit .btn-save {
+    background-color: #8B5353;
+    color: #fff;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* キャンセルボタン */
+body.page-edit .btn-cancel {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #F0E9E9;
+    color: #5B4545;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+
+body.page-edit .btn-save:hover {
+    background-color: #AD8383;
+}
+
+body.page-edit .btn-cancel:hover {
+    background-color: #E3D5D5;
+}
+
+/* フッター */
+body.page-edit footer {
+    margin-top: 40px;
+    padding: 10px;
+    font-size: 12px;
+    color: #2C0000;
+    text-align: center;
+}
+
+
+
+
+
+
+
