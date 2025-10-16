@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>04</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="page-database">
 <main>
@@ -23,14 +23,14 @@
             </thead>
             <tbody>
             <!-- Thymeleafの繰り返し構文で履歴データを出力 -->
-            <tr th:each="report : ${reportList}">
+            <tr th:each="report, iterStat : ${reportList}">
                 <td th:text="${report.date}">2025-10-08</td>
-                <td th:text="${report.taskCount}">3</td>
-                <td th:text="${report.meetingCount}">1</td>
-                <td th:text="${report.resultCount}">2</td>
+                <td th:text="${report.task}">3</td>
+                <td th:text="${report.meeting}">1</td>
+                <td th:text="${report.result}">2</td>
                 <td th:text="${report.memo}">-</td>
                 <td>
-                    <a th:href="@{'/edit/' + ${report.id}}" class="btn-edit">編集</a>
+                    <a th:href="@{'/edit/' + ${iterStat.index}}" class="btn-edit">編集</a>
                 </td>
             </tr>
             </tbody>
@@ -38,13 +38,13 @@
     </section>
     <!-- 完了ボタン -->
     <div class="footer-buttons">
-        <a href="/" class="btn-finish">完了</a>
+        <a th:href="@{ / }" class="btn-finish">完了</a>
     </div>
 
 </main>
 
 <footer>
-    <p>&copy</p>
+    <p>&copy; 2025　日報ジェネレーター</p>
 </footer>
 
 </body>

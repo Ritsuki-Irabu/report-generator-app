@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>05</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="page-edit">
 <header>
@@ -14,25 +14,25 @@
     <section class="edit-section">
         <h2 th:text="'日付： ' + ${report.date}">日付:2025-10-08</h2>
 
-        <form th:action="@{'/update/' +${report.id}}" method="post">
+        <form th:action="@{'/update/' +${index}}" method="post">
             <div class="form-group">
-                <label for="taskCount">タスク件数</label>
-                <input type="number" id="taskCount" name="taskCount" th:value="${report.taskCount}" required>
+                <label for="task">タスク件数</label>
+                <input type="number" id="task" name="task" th:value="${report.task}" required>
             </div>
 
             <div class="form-group">
-                <label for="meetingCount">会議件数</label>
-                <input type="number" id="meetingCount" name="meetingCount" th:value="${report.meetingCount}" required>
+                <label for="meeting">会議件数</label>
+                <input type="number" id="meeting" name="meeting" th:value="${report.meeting}" required>
             </div>
 
             <div class="form-group">
-                <label for="resultCount">成果件数</label>
-                <input type="number" id="resultCount" name="resultCount" th:value="${report.resultCount}" required>
+                <label for="result">成果件数</label>
+                <input type="number" id="result" name="result" th:value="${report.result}" required>
             </div>
 
             <div class="form-group">
                 <label for="memo">メモ</label>
-                <textarea id="memo" name="memo rows=3" th:text="${report.memo}"></textarea>
+                <textarea id="memo" name=memo rows="3" th:text="${report.memo}"></textarea>
             </div>
 
             <div class="form-buttons">

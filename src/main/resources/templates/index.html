@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>01</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="page-index">
 
@@ -13,37 +13,31 @@
 
 <main>
     <section class="main-buttons">
-        <a href="input.html" class="btn">＋ 新規報告を追加</a>
+        <!-- Spring Bootの/inputに遷移 -->
+        <a th:href="@{/input}" class="btn">＋ 新規報告を追加</a>
     </section>
 
     <section class="database-section">
         <h2>履歴一覧</h2>
         <table class="history-table">
             <thead>
-            <tr>
+              <tr>
                 <th>日付</th>
                 <th>タスク件数</th>
                 <th>会議件数</th>
                 <th>成果件数</th>
                 <th>メモ</th>
-            </tr>
+              </tr>
             </thead>
+            <!-- サンプル: controllerから渡されたreportListを繰り返す -->
             <tbody>
-            <!-- サンプル行 -->
-            <tr>
-                <td>2025-10-08</td>
-                <td>ーー</td>
-                <td>ーー</td>
-                <td>ーー</td>
-                <td>ー</td>
-            </tr>
-            <tr>
-                <td>2025-10-07</td>
-                <td>ーー</td>
-                <td>ーー</td>
-                <td>ーー</td>
-                <td>ー</td>
-            </tr>
+              <tr th:each="report : ${reportList}">
+                <td th:text="${report.date}">2025-10-08</td>
+                <td th:text="${report.task}">3</td>
+                <td th:text="${report.meeting}">1</td>
+                <td th:text="${report.result}">2</td>
+                <td th:text="${report.memo}">サンプルメモ</td>
+              </tr>
             </tbody>
         </table>
     </section>

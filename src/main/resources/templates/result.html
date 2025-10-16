@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>03</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-result">
+
+<header>
+    <h1>あなたの報告</h1>
+</header>
+
+<main>
+    <section class="result-card">
+        <!-- 生成された本文をここに表示 -->
+        <div class="report-content" th:text="${generatedReport}">
+            タスクを順調に進行でき、全体の目標達成に貢献できました。
+        </div><br>
+
+        <div class="result-buttons">
+            <button class="btn-copy" type="button" onclick="copyReport()">コピー</button>
+
+            <!-- 保存ボタンをフォーム化 -->
+            <form th:action="@{/save}" method="post" style="display:inline;">
+                <input type="hidden" name="date" th:value="${reportRequest.date}">
+                <input type="hidden" name="task" th:value="${reportRequest.task}">
+                <input type="hidden" name="meeting" th:value="${reportRequest.meeting}">
+                <input type="hidden" name="result" th:value="${reportRequest.result}">
+                <input type="hidden" name="memo" th:value="${reportRequest.memo}">
+                <button class="btn-save" type="submit">保存</button>
+            </form>
+        </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 日報ジェネレーター</p>
+</footer>
+
+<!--拡張機能 -->
+
+<script>
+    function copyReport() {
+        // report-content のテキストを取得
+        const reportText = document.querySelector('.report-content').innerText;
+
+        // クリップボードにコピー
+        navigator.clipboard.writeText(reportText).then(() => {
+            alert('コピーしました');
+        }).catch(err => {
+            console.error('コピーに失敗しました: ', err);
+        });
+    }
+</script>
+
+
+</body>
+</html>

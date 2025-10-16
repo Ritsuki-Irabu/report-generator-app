@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>02</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-input">
+<!--/generate フォームをエンドポイントに送信-->
+<main>
+    <form th:action="@{/generate}" th:object="${reportRequest}" method="post" class="input-form">
+        <label>日付:
+            <input type="date" th:field="*{date}">
+        </label><br>
+
+        <label>タスク件数:
+            <input type="number" th:field="*{task}" min="0" max="99">
+        </label><br>
+
+        <label>会議件数:
+            <input type="number" th:field="*{meeting}" min="0" max="99">
+        </label><br>
+
+        <label>成果件数:
+            <input type="number" th:field="*{result}" min="0" max="99">
+        </label><br>
+
+        <label>メモ:
+            <input type="text" th:field="*{memo}" maxlength="100">
+        </label><br><br>
+
+        <button type="submit">日報を生成</button>
+
+    </form>
+</main>
+
+</body>
+</html>
