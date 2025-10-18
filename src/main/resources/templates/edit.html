@@ -41,7 +41,10 @@
 
             <div class="form-buttons">
                 <!-- 削除ボタンは独立したボタンとして配置 -->
-                <button type="submit" th:formaction="@{'/delete/' +${index}}" formmethod="post" class="btn btn-delete">削除</button>
+                <button type="submit" th:formaction="@{'/delete/' +${index}}" formmethod="post"
+                        class="btn btn-delete"
+                        onclick="return confirm('本当に削除しますか？');">削除
+                </button>
 
                 <!-- キャンセルボタン -->
                 <a th:href="@{/database}" class="btn btn-cancel">キャンセル</a>

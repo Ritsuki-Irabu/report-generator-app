@@ -1,7 +1,7 @@
 /* ===================================================
    １ページ目：トップページ (page-index)
 ===================================================
-*//* 全体設定 */
+/* 全体設定 */
 body.page-index {
     font-family: 'Segoe UI', sans-serif;
     background-color: #fff;
@@ -37,6 +37,23 @@ body.page-index .btn:hover {
 body.page-index .database-section {
     margin: 30px auto;
     width: 80%;
+}
+
+/* 履歴一覧リンク(ボタン風) */
+body.page-index .database-section .sub-btn {
+    display: inline-block;
+    color: #A17B7B;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ホバー時 */
+body.page-index .database-section .sub-btn:hover {
+    color: #504242;
 }
 
 /* テーブル全体 */
@@ -79,13 +96,6 @@ body.page-index footer {
     color: #2C0000;
 }
 
-/* 見出し */
-body.page-index h2 {
-    color: #A17B7B;
-    font-size: 20px;
-}
-
-
 /* ===================================================
    2ページ目：入力フォーム (page-input)
 =================================================== */
@@ -104,8 +114,8 @@ body.page-input {
 /* 入力フォーム全体（カード風） */
 .input-form {
     background-color: #fff;
-    width: 90%;
-    max-width: 420px;
+    width: 100%;
+    max-width: 800px;
     padding: 2rem;
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.1);
@@ -156,6 +166,10 @@ body.page-input {
     margin: 0 auto;
     display: block;
     border:  #8B5353;
+}
+
+.input-form .btn:hover {
+    background-color: #AD8383;
 }
 
 /* ================================

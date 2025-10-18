@@ -130,7 +130,7 @@ public class ReportController {
         //メモを自然に差し込む
         String memoSentence = "";
         if(memo != null && !memo.isBlank()) {
-            String[] memoIntros = {"また、","加えて"};
+            String[] memoIntros = {"また、","加えて、"};
             String connector = memoIntros[(int)(Math.random() * memoIntros.length)];
             String memoText = memo.endsWith("。") ? memo : memo + "。";
             memoSentence = " " + connector + memoText;
