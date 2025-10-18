@@ -6,33 +6,58 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="page-input">
-<!--/generate フォームをエンドポイントに送信-->
 <main>
-    <form th:action="@{/generate}" th:object="${reportRequest}" method="post" class="input-form">
+    <form th:action="@{/generate}" th:object="${reportRequest}" method="post" class="input-form" id="reportForm">
         <label>日付:
-            <input type="date" th:field="*{date}">
+            <input type="date" id="dateInput" th:field="*{date}">
         </label><br>
 
         <label>タスク件数:
-            <input type="number" th:field="*{task}" min="0" max="99">
+            <input type="number" id="taskInput" th:field="*{task}" min="0" max="99">
         </label><br>
 
         <label>会議件数:
-            <input type="number" th:field="*{meeting}" min="0" max="99">
+            <input type="number" id="meetingInput" th:field="*{meeting}" min="0" max="99">
         </label><br>
 
         <label>成果件数:
-            <input type="number" th:field="*{result}" min="0" max="99">
+            <input type="number" id="resultInput" th:field="*{result}" min="0" max="99">
         </label><br>
 
         <label>メモ:
-            <input type="text" th:field="*{memo}" maxlength="100">
+            <input type="text" id="memoInput" th:field="*{memo}" maxlength="100">
         </label><br><br>
 
         <button type="submit">日報を生成</button>
-
     </form>
 </main>
 
+<script>
+    /* 設定 */
+    const keys = ["dateInput","taskInput","meetingInput","resultInput","memoInput"];
+    const form = document.getElementById("reportForm");
+
+    /* ページ読み込み時に復元 */
+    window.addEventListener("DOMContentLoaded", () => {
+      keys.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return; // 要素が無ければスキップ
+        const saved = localStorage.getItem(id);
+        if (saved !== null) {
+          el.value = saved;
+        }
+        // イベント登録（input と change の両方）
+        el.addEventListener("input", () => localStorage.setItem(id, el.value));
+        el.addEventListener("change", () => localStorage.setItem(id, el.value));
+      });
+    });
+
+    /* フォーム送信時に削除（必要なら有効化） */
+
+<!--    form.addEventListener("submit", () => {-->
+<!--      keys.forEach(id => localStorage.removeItem(id));-->
+<!--    });-->
+
+</script>
 </body>
 </html>
