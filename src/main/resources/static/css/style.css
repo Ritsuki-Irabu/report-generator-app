@@ -4,7 +4,7 @@
 *//* 全体設定 */
 body.page-index {
     font-family: 'Segoe UI', sans-serif;
-    background-color: #F8F8F8;
+    background-color: #fff;
     color: #030303;
     margin: 0;
     padding: 0;
@@ -40,39 +40,35 @@ body.page-index .database-section {
 }
 
 /* テーブル全体 */
-.history-table {
+body.page-index .history-table {
     width: 100%;
-    border-collapse: separate; /* ← 角丸に必須 */
+    border-collapse: separate;
     border-spacing: 0;
-    border-radius: 12px; /* ← 角を丸くする */
-    overflow: hidden; /* ← はみ出しを防ぐ */
+    border-radius: 12px;
+    overflow: hidden;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: #fff;
 }
 
-/* テーブルヘッダー＆セル */
-.history-table th,
-.history-table td {
+/* テーブルヘッダー */
+body.page-index .history-table th {
+    background-color: #5B4545;
+    color: #fff;
+    font-weight: bold;
+    padding: 12px;
+    text-align: center;
+}
+
+/* テーブルセル */
+body.page-index .history-table td {
     padding: 12px;
     text-align: center;
     border-bottom: 1px solid #ddd;
 }
 
-/* テーブルヘッダー部分 */
-.history-table th {
-    background-color: #5B4545;
-    color: white;
-    font-weight: bold;
-}
-
-/* 最後の行の下線を削除 */
-.history-table tr:last-child td {
+/* 最後の行の線を消す */
+body.page-index .history-table tr:last-child td {
     border-bottom: none;
-}
-
-/* 表の内側の細い枠線を消す（角丸と競合しないように） */
-body.page-index th,
-body.page-index td {
-    border: none;
 }
 
 /* フッター */
@@ -412,6 +408,8 @@ body.page-edit label {
     color: #5B4545;
 }
 
+/*入力フィールド全体*/
+body.page-edit input[type="date"],
 body.page-edit input[type="number"],
 body.page-edit textarea {
     width: 100%;
@@ -420,8 +418,18 @@ body.page-edit textarea {
     border-radius: 6px;
     font-size: 15px;
     box-sizing: border-box;
+    background-color: #fff;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    appearance: none; /*ブラウザ標準装飾をリセット*/
 }
+
+/*date専用の高さ調整*/
+body.page-edit input[type="date"] {
+    height: 40px;
+    line-height: 1.2;
+}
+
+
 
 /* フォーカス時 */
 body.page-edit input:focus,
@@ -431,49 +439,61 @@ body.page-edit textarea:focus {
     box-shadow: 0 0 5px rgba(139, 83, 83, 0.4);
 }
 
-/* ボタンエリア */
+/* 中央寄せボタンエリア */
 body.page-edit .form-buttons {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 20px;
-    margin-top: 30px;
-    flex-direction: row-reverse; /*　ボタンの位置を左右変更　*/
+    margin-top: 40ox;
 }
 
-
-/* 保存ボタン */
-body.page-edit .btn-save {
-    background-color: #8B5353;
-    color: #fff;
-    padding: 12px 28px;
-    border: none;
+/* ボタン共通スタイル */
+body.page-edit .form-buttons button,
+body.page-edit .form-buttons a {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 36px;
     border-radius: 6px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, transform 0.1s ease;
+    text-decoration: none;
 }
 
-/* キャンセルボタン */
+/* 各ボタンの色分け */
+body.page-edit .btn-save {
+    background-color: #8B5353;
+    color: #fff;
+    border: none;
+}
+
 body.page-edit .btn-cancel {
-    display: inline-block;
-    padding: 12px 28px;
     background-color: #F0E9E9;
     color: #5B4545;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background 0.2s ease;
 }
 
+body.page-edit .btn-delete {
+    background-color: #C95C5C;
+    color: #fff;
+    border: none;
+}
 
+/* ホバー効果 */
 body.page-edit .btn-save:hover {
-    background-color: #AD8383;
+    background-color: #744646;
+    transform: scale(1.02);
 }
 
 body.page-edit .btn-cancel:hover {
-    background-color: #E3D5D5;
+    background-color: #E4DADA;
+    transform: scale(1.02);
+}
+
+body.page-edit .btn-delete:hover {
+    background-color: #B64A4A;
+    transform: scale(1.02);
 }
 
 /* フッター */

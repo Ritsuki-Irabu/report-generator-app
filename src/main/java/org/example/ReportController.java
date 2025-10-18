@@ -64,6 +64,8 @@ public class ReportController {
             report = "本日は" + mainText + "を対応しました" + memoText + "。" + fixedText;
         }
 
+        model.addAttribute("reportRequest",request);
+
         //表示用
         model.addAttribute("generatedReport", report);
         return "result";
@@ -92,6 +94,15 @@ public class ReportController {
             return "edit";
         }
         return"redirect:/database";
+    }
+
+    //編集ページ（削除ボタンで削除）
+    @PostMapping("/delete/{index}")
+    public String deleteReport(@PathVariable int index) {
+        if(index >= 0 && index < reports.size()) {
+            reports.remove(index);
+        }
+        return "redirect:/database"; //削除後は履歴ページに戻る
     }
 
     @PostMapping("/update/{index}")

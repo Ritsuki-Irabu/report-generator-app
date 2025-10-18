@@ -12,9 +12,13 @@
 
 <main>
     <section class="edit-section">
-        <h2 th:text="'日付： ' + ${report.date}">日付:2025-10-08</h2>
 
-        <form th:action="@{'/update/' +${index}}" method="post">
+        <form th:action="@{'/update/' +${index}}" method="post" class="edit-form">
+            <div class="form-group">
+                <label for="date">日付</label>
+                <input type="date" id="date" name="date" th:value="${report.date}" required>
+            </div>
+
             <div class="form-group">
                 <label for="task">タスク件数</label>
                 <input type="number" id="task" name="task" th:value="${report.task}" required>
@@ -36,8 +40,14 @@
             </div>
 
             <div class="form-buttons">
-                <button type="submit" class="btn-save">保存</button>
-                <a th:href="@{/database}" class="btn-cancel">キャンセル</a>
+                <!-- 削除ボタンは独立したボタンとして配置 -->
+                <button type="submit" th:formaction="@{'/delete/' +${index}}" formmethod="post" class="btn btn-delete">削除</button>
+
+                <!-- キャンセルボタン -->
+                <a th:href="@{/database}" class="btn btn-cancel">キャンセル</a>
+
+                <!-- 保存ボタン -->
+                <button type="submit" class="btn btn-save">保存</button>
             </div>
         </form>
     </section>
