@@ -105,29 +105,42 @@ public class ReportController {
           "本日は以下の業務を実施しました。"
         };
 
-        //メイン文パターン（数値を考慮）
+        //メイン文パターン（自然につなげる）
         StringBuilder details = new StringBuilder();
-        if(task > 0) details.append("タスクを").append(task).append("件対応しました。");
-        if(meeting > 0) details.append("会議を").append(meeting).append("件行いました。");
-        if(result > 0) details.append("成果を").append(result).append("件得られました。");
+        boolean hasTask = task > 0;
+        boolean hasMeeting = meeting > 0;
+        boolean hasResult = result > 0;
 
-        if(details.length() == 0) {
+        if(hasTask || hasMeeting || hasResult) {
+            if(hasTask) details.append("タスク").append(task).append("件の対応");
+            if(hasMeeting) {
+                if(details.length() > 0) details.append("に加え、");
+                details.append("会議").append(meeting).append("件を実施");
+            }
+            if (hasResult) {
+                if(details.length() > 0) details.append("、");
+                details.append("成果").append(result).append("件を得ることができました。");
+            } else {
+                details.append("。");
+            }
+        } else {
             details.append("特筆すべきタスクはありませんが、日々の業務整理を進めました。");
         }
 
         //メモを自然に差し込む
         String memoSentence = "";
         if(memo != null && !memo.isBlank()) {
-            String[] memoIntros = {"補足として、","また、","特に印象的だったのは、"};
+            String[] memoIntros = {"また、","加えて"};
             String connector = memoIntros[(int)(Math.random() * memoIntros.length)];
-            memoSentence = connector + memo + (memo.endsWith("。") ? "" : "。");
+            String memoText = memo.endsWith("。") ? memo : memo + "。";
+            memoSentence = " " + connector + memoText;
         }
 
-        //締め文パターン
+        //締め文パターン(前の文とつなげる)
         String[] endings = {
-        "引き続き、業務の精度とスピードを高めていきます。",
-        "今後も改善を意識しながら、チームに貢献していきます。",
-        "明日に向けて、より良い成果を目指して取り組んでいきます。"
+        "引き続き、業務の精度とスピード向上に努めてまいります。",
+        "この経験を活かし、今後も改善を意識してチームに貢献していきます。",
+        "今後の業務に反映させ、より良い成果を目指して取り組んでいきます。"
         };
 
         //ランダム生成
@@ -135,7 +148,6 @@ public class ReportController {
         String ending = endings[(int)(Math.random() * endings.length)];
 
         //最終文構築
-        return String.join(" ", intro, details.toString(), memoSentence, ending);
-
+        return intro + " " + details.toString() + memoSentence + " " + ending;
     }
 }
