@@ -34,42 +34,20 @@ public class ReportController {
         return"input";
     }
 
+
+
+
     //生成ページ（result.html）
     @PostMapping("/generate")
     public String generateReport(@ModelAttribute ReportRequest request, Model model) {
-        //task,meeting,resultが0なら文言を省略
-        String taskText = request.getTask() > 0 ? "タスク" + request.getTask() + "件" : "";
-        String meetingText = request.getMeeting() > 0 ? "会議" + request.getMeeting() + "件" : "";
-        String resultText = request.getResult() > 0 ? "成果" + request.getResult() + "件" : "";
+        //AI風自然文章生成メソッドを呼び出す
+        String report = generateAiLikeText(request);
 
-        //空でないものだけをリストに追加
-        List<String> parts = new ArrayList<>();
-        if (!taskText.isEmpty()) parts.add(taskText);
-        if (!meetingText.isEmpty()) parts.add(meetingText);
-        if (!resultText.isEmpty()) parts.add(resultText);
-
-        String mainText = String.join("、", parts);
-        String memoText = request.getMemo() != null && !request.getMemo().isBlank() ? "。" + request.getMemo() : "";
-
-        if(mainText.isEmpty()) {
-            mainText="タスクを順調に進行でき、全体の目標達成に貢献できました";
-        }
-
-        String fixedText = "タスクを順調に進行でき、全体の目標達成に貢献できました。";
-
-        String report;
-        if(mainText.isEmpty()) {
-            report = fixedText + memoText;
-        } else {
-            report = "本日は" + mainText + "を対応しました" + memoText + "。" + fixedText;
-        }
-
-        model.addAttribute("reportRequest",request);
-
-        //表示用
+        model.addAttribute("reportRequest", request);
         model.addAttribute("generatedReport", report);
         return "result";
     }
+
 
     //保存ボタンで保存する
     @PostMapping("/save")
@@ -112,17 +90,52 @@ public class ReportController {
         }
         return"redirect:/database";
     }
+
+    //AI風自然文章生成メソッド
+    private String generateAiLikeText(ReportRequest request) {
+        int task = request.getTask();
+        int meeting = request.getMeeting();
+        int result = request.getResult();
+        String memo = request.getMemo();
+
+        //導入文パターン
+        String[] intros = {
+          "本日の業務内容をまとめます。",
+          "今日一日の取り組みについて報告いたします。",
+          "本日は以下の業務を実施しました。"
+        };
+
+        //メイン文パターン（数値を考慮）
+        StringBuilder details = new StringBuilder();
+        if(task > 0) details.append("タスクを").append(task).append("件対応しました。");
+        if(meeting > 0) details.append("会議を").append(meeting).append("件行いました。");
+        if(result > 0) details.append("成果を").append(result).append("件得られました。");
+
+        if(details.length() == 0) {
+            details.append("特筆すべきタスクはありませんが、日々の業務整理を進めました。");
+        }
+
+        //メモを自然に差し込む
+        String memoSentence = "";
+        if(memo != null && !memo.isBlank()) {
+            String[] memoIntros = {"補足として、","また、","特に印象的だったのは、"};
+            String connector = memoIntros[(int)(Math.random() * memoIntros.length)];
+            memoSentence = connector + memo + (memo.endsWith("。") ? "" : "。");
+        }
+
+        //締め文パターン
+        String[] endings = {
+        "引き続き、業務の精度とスピードを高めていきます。",
+        "今後も改善を意識しながら、チームに貢献していきます。",
+        "明日に向けて、より良い成果を目指して取り組んでいきます。"
+        };
+
+        //ランダム生成
+        String intro = intros[(int)(Math.random() * intros.length)];
+        String ending = endings[(int)(Math.random() * endings.length)];
+
+        //最終文構築
+        return String.join(" ", intro, details.toString(), memoSentence, ending);
+
+    }
 }
-//
-//        //「、」で結合
-//        String mainText = String.join("、",parts);
-//
-//        //memoがあれば追加
-//        String memoText = request.getMemo() != null && !request.getMemo().isBlank() ?"。"+ request.getMemo() :"";
-//
-//        //最終文章
-//        String report = "本日は" + mainText + "を対応しました" + memoText + "。";
-//
-//        model.addAttribute("report",report);
-//        return "result";
-//    }
