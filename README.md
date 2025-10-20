@@ -15,9 +15,11 @@ AI風の自然な報告文を自動生成
 
 シンプルで使いやすいデザイン（HTML + CSS + JavaScript）
 
+
 🧩 使用技術
 
 分類	使用技術
+
 フロントエンド	HTML / CSS / JavaScript
 
 バックエンド	Java（Spring Boot）
@@ -27,6 +29,7 @@ AI風の自然な報告文を自動生成
 ビルドツール	Maven
 
 開発環境	IntelliJ IDEA
+
 
 🖥️ 画面構成 
 
@@ -41,6 +44,7 @@ result.html	AI風の生成結果表示
 database.html	保存された履歴一覧表示
 
 edit.html	履歴の編集・削除
+
 
 ⚙️ 起動方法
 
@@ -57,9 +61,11 @@ Spring Bootを実行
 
 ※ 起動時にSpring Bootが正常に動作していれば、入力データはデータベースに保存されます。
 
+
 🧠 コンセプト
 
 忙しい毎日に、“報告の負担”を減らすツールを。
+
 
 📄 ライセンス
 
