@@ -48,15 +48,15 @@ edit.html	履歴の編集・削除
 
 ⚙️ 起動方法
 
-リポジトリをクローン
+1.リポジトリをクローン
 
 git clone https://github.com/ユーザー名/リポジトリ名.git
 
-IntelliJ IDEAでプロジェクトを開く
+2.IntelliJ IDEAでプロジェクトを開く
 
-Spring Bootを実行
+3.Spring Bootを実行
 
-ブラウザで http://localhost:8080
+4.ブラウザで http://localhost:8080
  にアクセス
 
 ※ 起動時にSpring Bootが正常に動作していれば、入力データはデータベースに保存されます。
