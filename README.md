@@ -17,9 +17,13 @@ AI風の自然な報告文を自動生成
 🧩 使用技術
 分類	使用技術
 フロントエンド	HTML / CSS / JavaScript
+
 バックエンド	Java（Spring Boot）
+
 テンプレートエンジン	Thymeleaf
+
 ビルドツール	Maven
+
 開発環境	IntelliJ IDEA
 🖥️ 画面構成
 ページ名	役割
