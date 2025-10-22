@@ -51,8 +51,9 @@ MVP版では、ログイン機能等を省き、
 
 ---
 
-## デモ動画  
-![デモ動画](a)
+## プレビュー  
+![generator-app-demomovie-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/9bb3a478-d6a7-4617-ac58-b6e7ec40c4b9)
+
 
 ---
 
