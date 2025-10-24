@@ -71,7 +71,7 @@ MVP版ではログイン機能等を省き、
    git clone https://github.com/Ritsuki-Irabu/report-generator-app.git
 2. IntelliJ IDEAでプロジェクトを開く
 
-3. Spring Bootアプリをを実行する
+3. Spring Bootアプリを実行する
 
 4. ブラウザで http://localhost:8080 にアクセスする
 
